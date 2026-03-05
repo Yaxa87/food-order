@@ -10,7 +10,7 @@ import {
 import { Add, Remove, ShoppingCartCheckout } from "@mui/icons-material";
 import { useSelector, useDispatch } from "react-redux";
 import { updateQuantity, submitOrder } from "../store/cartSlice";
-import { RootState } from "../store"; // will add in next step
+import type { RootState } from "../store/index";
 
 const Cart = () => {
   const cartItems = useSelector((state: RootState) => state.foodOrder.cart);
