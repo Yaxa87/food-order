@@ -33,7 +33,7 @@ function App() {
       <AppBar position="sticky">
         <Toolbar>
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
-            Food Order System
+            Grab a Byte!
           </Typography>
         </Toolbar>
       </AppBar>
