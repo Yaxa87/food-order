@@ -2,7 +2,7 @@ export interface FoodItem {
   id: string;
   name: string;
   price: number;
-  category: "Fast Food" | "Asian" | "Beverages";
+  category: "Fast Food" | "Asian" | "Polish" | "Beverages";
 }
 
 export interface CartItem extends FoodItem {

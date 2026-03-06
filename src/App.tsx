@@ -29,7 +29,14 @@ function App() {
   };
 
   return (
-    <Box sx={{ flexGrow: 1, minHeight: "100vh", bgcolor: "#f9f9f9" }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100vh",
+        width: "100vw",
+      }}
+    >
       <AppBar position="sticky">
         <Toolbar>
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
@@ -38,32 +45,47 @@ function App() {
         </Toolbar>
       </AppBar>
 
-      <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
-        <Box sx={{ borderBottom: 1, borderColor: "divider", bgcolor: "white" }}>
-          <Tabs
-            value={activeTab}
-            onChange={handleTabChange}
-            variant="fullWidth"
-            aria-label="food order system tabs"
+      {/* this extra container prevents content moving slightly horizontally when scroll bar disappears or appears  */}
+      <Box
+        sx={{
+          flexGrow: 1,
+          overflowY: "scroll",
+          width: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          bgcolor: "#f5f5f5",
+        }}
+      >
+        <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
+          <Box
+            sx={{ borderBottom: 1, borderColor: "divider", bgcolor: "white" }}
           >
-            <Tab label="Menu" />
-            <Tab
-              label={
-                <Badge badgeContent={totalItemsCount} color="error">
-                  Cart
-                </Badge>
-              }
-            />
-            <Tab label="History" />
-          </Tabs>
-        </Box>
+            <Tabs
+              value={activeTab}
+              onChange={handleTabChange}
+              variant="fullWidth"
+              aria-label="food order system tabs"
+            >
+              <Tab label="Menu" />
+              <Tab
+                label={
+                  <Badge badgeContent={totalItemsCount} color="error">
+                    Cart
+                  </Badge>
+                }
+              />
+              <Tab label="History" />
+            </Tabs>
+          </Box>
 
-        <Box sx={{ mt: 3 }}>
-          {activeTab === 0 && <Menu />}
-          {activeTab === 1 && <Cart />}
-          {activeTab === 2 && <History />}
-        </Box>
-      </Container>
+          <Box sx={{ mt: 3 }}>
+            {activeTab === 0 && <Menu />}
+            {activeTab === 1 && <Cart />}
+            {activeTab === 2 && <History />}
+          </Box>
+        </Container>
+      </Box>
     </Box>
   );
 }

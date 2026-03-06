@@ -8,8 +8,8 @@ import { store } from "./store";
 
 const theme = createTheme({
   palette: {
-    primary: { main: "#1976d2" },
-    secondary: { main: "#dc004e" },
+    primary: { main: "#cd1c18" },
+    secondary: { main: "#ffa896" },
   },
 });
 
