@@ -22,7 +22,13 @@ const Cart = () => {
   );
 
   if (cartItems.length === 0) {
-    return <Typography sx={{ p: 3 }}>Your cart is empty.</Typography>;
+    return (
+      <Box sx={{ textAlign: "center", py: 10 }}>
+        <Typography variant="h6" color="text.secondary">
+          Your cart is empty.
+        </Typography>
+      </Box>
+    );
   }
 
   return (
